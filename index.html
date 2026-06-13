@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bevilaqua Veículos | Relatório de Performance Digital</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+:root{
+    --bg:#0b0b0c;
+    --card:#141416;
+    --card2:#1a1b1f;
+    --red:#8B0000;
+    --red-light:#d42b2b;
+    --text:#ffffff;
+    --muted:#9c9c9c;
+    --border:rgba(255,255,255,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+}
+
+.hero{
+    position:relative;
+    min-height:420px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1920') center center/cover;
+    filter:grayscale(100%);
+    opacity:.18;
+}
+
+.hero::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        rgba(0,0,0,.75),
+        rgba(0,0,0,.92)
+    );
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:900px;
+    padding:40px;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:15px;
+    font-weight:700;
+}
+
+.hero p{
+    color:#cfcfcf;
+    font-size:18px;
+}
+
+.author{
+    margin-top:25px;
+    color:#bdbdbd;
+}
+
+.container{
+    max-width:1300px;
+    margin:auto;
+    padding:40px 25px 80px;
+}
+
+.tabs{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.tab-btn{
+    background:#181818;
+    border:1px solid var(--border);
+    color:white;
+    padding:12px 22px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.tab-btn:hover{
+    background:var(--red);
+}
+
+.tab-btn.active{
+    background:var(--red);
+}
+
+.tab-content{
+    display:none;
+}
+
+.tab-content.active{
+    display:block;
+}
+
+.kpi-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:35px;
+}
+
+.kpi{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:24px;
+}
+
+.kpi-title{
+    color:var(--muted);
+    font-size:13px;
+    text-transform:uppercase;
+}
+
+.kpi-value{
+    font-size:34px;
+    margin-top:10px;
+    font-weight:700;
+}
+
+.section{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:25px;
+}
+
+.section h2{
+    margin-bottom:18px;
+}
+
+.chart{
+    height:350px;
+}
+
+.insights{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.insight{
+    background:var(--card2);
+    border-left:4px solid var(--red-light);
+    padding:20px;
+    border-radius:12px;
+}
+
+.insight h4{
+    margin-bottom:10px;
+}
+
+.month-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.month-card{
+    background:var(--card2);
+    padding:20px;
+    border-radius:15px;
+}
+
+.month-card h3{
+    margin-bottom:15px;
+}
+
+.recommendations li{
+    margin-bottom:12px;
+    color:#d9d9d9;
+}
+
+footer{
+    margin-top:60px;
+    text-align:center;
+    color:#9d9d9d;
+    padding-top:30px;
+    border-top:1px solid var(--border);
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:32px;
+}
+
+.kpi-value{
+    font-size:26px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+
+<div class="hero-content">
+
+<h1>Bevilaqua Veículos</h1>
+
+<p>
+Relatório Premium de Performance Digital
+<br>
+Março → Maio 2026
+</p>
+
+<div class="author">
+Adriel Delfino<br>
+Gestão de Tráfego e Performance Digital
+</div>
+
+</div>
+
+</header>
+
+<div class="container">
+
+<div class="tabs">
+
+<button class="tab-btn active" onclick="openTab('geral',this)">Visão Geral</button>
+<button class="tab-btn" onclick="openTab('marco',this)">Março</button>
+<button class="tab-btn" onclick="openTab('abril',this)">Abril</button>
+<button class="tab-btn" onclick="openTab('maio',this)">Maio</button>
+<button class="tab-btn" onclick="openTab('recomendacoes',this)">Recomendações</button>
+
+</div>
+
+<div id="geral" class="tab-content active">
+
+<div class="kpi-grid">
+
+<div class="kpi">
+<div class="kpi-title">Investimento Total</div>
+<div class="kpi-value">R$ 1.849</div>
+</div>
+
+<div class="kpi">
+<div class="kpi-title">Leads Gerados</div>
+<div class="kpi-value">281</div>
+</div>
+
+<div class="kpi">
+<div class="kpi-title">CPL Médio</div>
+<div class="kpi-value">R$ 6,58</div>
+</div>
+
+<div class="kpi">
+<div class="kpi-title">Impressões</div>
+<div class="kpi-value">137k</div>
+</div>
+
+<div class="kpi">
+<div class="kpi-title">Alcance</div>
+<div class="kpi-value">51.913</div>
+</div>
+
+<div class="kpi">
+<div class="kpi-title">Frequência</div>
+<div class="kpi-value">2,65</div>
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Evolução Trimestral</h2>
+
+<div class="chart">
+<canvas id="chartLeads"></canvas>
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Insights Estratégicos</h2>
+
+<div class="insights">
+
+<div class="insight">
+<h4>Abril foi o melhor mês</h4>
+<p>
+114 leads gerados com excelente eficiência e escala.
+</p>
+</div>
+
+<div class="insight">
+<h4>Escala sustentável</h4>
+<p>
+281 oportunidades geradas durante o trimestre.
+</p>
+</div>
+
+<div class="insight">
+<h4>Marketplace fortalecido</h4>
+<p>
+Campanhas de alcance ampliaram a exposição da marca.
+</p>
+</div>
+
+<div class="insight">
+<h4>Cobertura regional forte</h4>
+<p>
+Mais de 51 mil pessoas impactadas.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="marco" class="tab-content">
+
+<div class="month-grid">
+
+<div class="month-card">
+<h3>Investimento</h3>
+<p>R$ 494,68</p>
+</div>
+
+<div class="month-card">
+<h3>Leads</h3>
+<p>87</p>
+</div>
+
+<div class="month-card">
+<h3>Impressões</h3>
+<p>55.183</p>
+</div>
+
+<div class="month-card">
+<h3>CPL</h3>
+<p>R$ 5,69</p>
+</div>
+
+</div>
+
+</div>
+
+<div id="abril" class="tab-content">
+
+<div class="month-grid">
+
+<div class="month-card">
+<h3>Investimento</h3>
+<p>R$ 647,68</p>
+</div>
+
+<div class="month-card">
+<h3>Leads</h3>
+<p>114</p>
+</div>
+
+<div class="month-card">
+<h3>Impressões</h3>
+<p>46.758</p>
+</div>
+
+<div class="month-card">
+<h3>CPL</h3>
+<p>R$ 5,68</p>
+</div>
+
+</div>
+
+</div>
+
+<div id="maio" class="tab-content">
+
+<div class="month-grid">
+
+<div class="month-card">
+<h3>Investimento</h3>
+<p>R$ 707,21</p>
+</div>
+
+<div class="month-card">
+<h3>Leads</h3>
+<p>80</p>
+</div>
+
+<div class="month-card">
+<h3>Impressões</h3>
+<p>35.606</p>
+</div>
+
+<div class="month-card">
+<h3>CPL</h3>
+<p>R$ 8,84</p>
+</div>
+
+</div>
+
+</div>
+
+<div id="recomendacoes" class="tab-content">
+
+<div class="section">
+
+<h2>Próximos Passos</h2>
+
+<ul class="recommendations">
+
+<li>Escalar campanhas vencedoras de abril.</li>
+
+<li>Manter Marketplace como apoio ao funil.</li>
+
+<li>Fortalecer remarketing para visitantes.</li>
+
+<li>Buscar meta de 100+ leads por mês.</li>
+
+<li>Produzir novos criativos de estoque premium.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<footer>
+
+<strong>Adriel Delfino</strong><br>
+Gestão de Tráfego e Performance Digital
+
+</footer>
+
+</div>
+
+<script>
+
+function openTab(tabId, btn){
+
+document.querySelectorAll('.tab-content').forEach(tab=>{
+tab.classList.remove('active');
+});
+
+document.querySelectorAll('.tab-btn').forEach(button=>{
+button.classList.remove('active');
+});
+
+document.getElementById(tabId).classList.add('active');
+btn.classList.add('active');
+
+}
+
+new Chart(document.getElementById('chartLeads'),{
+
+type:'bar',
+
+data:{
+labels:['Março','Abril','Maio'],
+datasets:[{
+label:'Leads',
+data:[87,114,80],
+backgroundColor:'#8B0000'
+}]
+},
+
+options:{
+responsive:true,
+maintainAspectRatio:false,
+plugins:{
+legend:{
+labels:{
+color:'#fff'
+}
+}
+},
+scales:{
+x:{
+ticks:{color:'#fff'}
+},
+y:{
+ticks:{color:'#fff'}
+}
+}
+}
+
+});
+
+</script>
+
+</body>
+</html>
